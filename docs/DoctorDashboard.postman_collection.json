@@ -1,0 +1,191 @@
+{
+  "info": {
+    "name": "OKIEDOC+ Doctor Dashboard API",
+    "description": "Postman collection for the Sails.js REST API backing the Expo doctor dashboard.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:1337/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identifier\": \"gp.reyes@hqclinic.ph\",\n  \"password\": \"doctor123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Bootstrap App Data",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/dashboard/bootstrap"
+      }
+    },
+    {
+      "name": "Dashboard Summary",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/dashboard/summary"
+      }
+    },
+    {
+      "name": "Get Doctor Profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctor/profile"
+      }
+    },
+    {
+      "name": "Update Doctor Profile",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Available\",\n  \"directBookingsEnabled\": true\n}"
+        },
+        "url": "{{baseUrl}}/doctor/profile"
+      }
+    },
+    {
+      "name": "List Patients",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/patients"
+      }
+    },
+    {
+      "name": "Filter Patients - Waiting",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/patients?status=Waiting"
+      }
+    },
+    {
+      "name": "Get Patient",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/patients/1"
+      }
+    },
+    {
+      "name": "Update Patient Status",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"In Consultation\",\n  \"consultationRequestStatus\": \"Approved\",\n  \"requestDecisionNote\": \"Approved by the doctor for active consultation.\"\n}"
+        },
+        "url": "{{baseUrl}}/patients/1/status"
+      }
+    },
+    {
+      "name": "Update SOAP Notes",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"subjective\": \"Persistent headache for 3 days\",\n  \"objective\": \"Vitals stable\",\n  \"assessment\": \"Tension headache\",\n  \"plan\": \"Hydration, rest, and follow-up\"\n}"
+        },
+        "url": "{{baseUrl}}/patients/1/soap"
+      }
+    },
+    {
+      "name": "Add Prescription",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicationName\": \"Amoxicillin\",\n  \"dosage\": \"500mg\",\n  \"frequency\": \"Twice daily\",\n  \"duration\": \"7 days\",\n  \"instructions\": \"Take with food\"\n}"
+        },
+        "url": "{{baseUrl}}/patients/1/prescriptions"
+      }
+    },
+    {
+      "name": "Add Lab Request",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"testName\": \"HbA1c\",\n  \"reason\": \"Monitor glucose control\",\n  \"priority\": \"Routine\",\n  \"notes\": \"Fasting not required\"\n}"
+        },
+        "url": "{{baseUrl}}/patients/1/lab-requests"
+      }
+    },
+    {
+      "name": "Update Medical Certificate",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"diagnosis\": \"Tension headache\",\n  \"restDays\": \"2\",\n  \"notes\": \"Patient is advised to rest and hydrate.\"\n}"
+        },
+        "url": "{{baseUrl}}/patients/1/medical-certificate"
+      }
+    },
+    {
+      "name": "Create Referral",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"specialist\",\n  \"department\": \"Neurology\",\n  \"urgency\": \"Urgent\",\n  \"reason\": \"Persistent headache despite initial management\",\n  \"notes\": \"Needs specialist assessment.\"\n}"
+        },
+        "url": "{{baseUrl}}/patients/1/referrals"
+      }
+    },
+    {
+      "name": "List Billing",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/billing"
+      }
+    },
+    {
+      "name": "Update Billing",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Paid\",\n  \"paidAt\": \"10:28 PM\"\n}"
+        },
+        "url": "{{baseUrl}}/billing/bill-1"
+      }
+    },
+    {
+      "name": "Billing Action",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"Resend Link\"\n}"
+        },
+        "url": "{{baseUrl}}/billing/bill-2/actions"
+      }
+    }
+  ]
+}
