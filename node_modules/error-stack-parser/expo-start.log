@@ -1,0 +1,18 @@
+
+> doctordashboard@1.0.0 start
+> expo start --port 8082 --localhost --non-interactive
+
+  --non-interactive is not supported, use $CI=1 instead
+Starting project at C:\Users\Dhinbar\DoctorDashboard
+Starting Metro Bundler
+
+The following packages should be updated for best compatibility with the installed expo version:
+  expo@55.0.25 - expected version: ~55.0.26
+Your project may not work correctly until you install the expected versions of the packages.
+Waiting on http://localhost:8082
+Logs for your project will appear below.
+iOS .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS .\index.js ▓▓▓▓▓▓▓▓▓▓░░░░░░ 65.5% (420/519)
+iOS Bundled 6834ms index.js (755 modules)
+iOS .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 531ms index.js (1 module)
