@@ -1,0 +1,15 @@
+Starting project at C:\Users\Dhinbar\DoctorDashboard
+Starting Metro Bundler
+
+Waiting on http://localhost:8083
+Logs for your project will appear below.
+Android .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Android .\index.js ▓▓▓▓▓▓▓▓░░░░░░░░ 54.5% (355/481)
+Android .\index.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.7% (722/723)
+Android Bundled 8325ms index.js (733 modules)
+Android .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Android Bundled 612ms index.js (1 module)
+Android .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Android Bundled 32ms index.js (1 module)
+Android .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Android Bundled 680ms index.js (1 module)
