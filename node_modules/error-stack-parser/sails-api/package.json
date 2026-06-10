@@ -1,0 +1,14 @@
+{
+  "name": "doctor-dashboard-sails-api",
+  "version": "1.0.0",
+  "description": "Sails.js REST API backend for the OKIEDOC+ doctor dashboard.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "dependencies": {
+    "sails": "^1.5.18"
+  },
+  "private": true
+}
